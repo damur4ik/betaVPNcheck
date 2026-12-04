@@ -6,7 +6,6 @@ import socket
 import requests
 import time
 import subprocess
-import tempfile
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 # === НАСТРОЙКИ ===
@@ -21,18 +20,20 @@ FILTER_WORDS = [
     "israel", "azerbaijan", "ukraine", "russia"
 ]
 
+# Специальные сервера Telegram
+TELEGRAM_SERVERS = ["Доступ к Telegram-1", "Доступ к Telegram-2"]
+
 OUTPUT_FILE = "filtered.txt"
 HEADERS = {"User-Agent": "HAPP/1.0"}
-TIMEOUT = 5
-MAX_WORKERS = 5
-XRAY_PATH = "./xray_bin/xray"
+TIMEOUT = 3
+MAX_WORKERS = 15
 
 # Приоритетные страны (Hys2 из них идет на самый верх)
 TIER1_COUNTRIES = ["PL", "FI", "DE", "SE", "LT", "NO", "EE"]
 # Страны, которые всегда отправляются в самый низ
 TIER3_COUNTRIES = ["BY", "KZ", "UZ", "IL", "AZ", "UA"]
 
-# Словарь, который переводит название страны из подписки в код и флаг
+# Словарь стран
 COUNTRY_MAP = {
     "poland": ("PL", "🇵🇱"), "germany": ("DE", "🇩🇪"), "finland": ("FI", "🇫🇮"),
     "sweden": ("SE", "🇸🇪"), "lithuania": ("LT", "🇱🇹"), "norway": ("NO", "🇳🇴"),
@@ -49,7 +50,6 @@ def fetch_raw_sub(url: str) -> str:
     return resp.text.strip()
 
 def get_protocol_and_transport(item):
-    """Определяет протокол. Для VLESS вытаскивает транспорт (gRPC, WebSocket и т.д.)."""
     try:
         for ob in item.get("outbounds", []):
             proto = ob.get("protocol", "").lower()
@@ -70,52 +70,79 @@ def get_protocol_and_transport(item):
         pass
     return "VPN"
 
-def real_ping(item_json, index):
-    port = 10000 + index
-    temp_config = {
-        "log": {"loglevel": "none"},
-        "inbounds": [{"port": port, "listen": "127.0.0.1", "protocol": "socks"}],
-        "outbounds": item_json.get("outbounds", [])
-    }
-    
-    with tempfile.NamedTemporaryFile(mode='w', suffix='.json', delete=False) as f:
-        json.dump(temp_config, f)
-        temp_path = f.name
+def get_host_port(item):
+    try:
+        for ob in item.get("outbounds", []):
+            settings = ob.get("settings", {})
+            if "vnext" in settings and settings["vnext"]:
+                return settings["vnext"][0].get("address"), settings["vnext"][0].get("port")
+            if "servers" in settings and settings["servers"]:
+                return settings["servers"][0].get("address"), settings["servers"][0].get("port")
+            if "address" in settings:
+                return settings.get("address"), settings.get("port", 443)
+    except Exception:
+        pass
+    return None, None
+
+def check_ping(host, port):
+    if not host:
+        return None
+    try:
+        ip = socket.gethostbyname(host)
+    except Exception:
+        ip = host
 
     try:
-        proc = subprocess.Popen([XRAY_PATH, "run", "-c", temp_path], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        
-        start_wait = time.time()
-        while time.time() - start_wait < 2:
-            try:
-                with socket.create_connection(("127.0.0.1", port), timeout=0.1):
-                    break
-            except (socket.timeout, ConnectionRefusedError):
-                time.sleep(0.1)
-        else:
-            proc.kill()
-            return None
+        res = subprocess.run(["ping", "-c", "1", "-W", str(TIMEOUT), ip], capture_output=True, text=True)
+        if res.returncode == 0:
+            match = re.search(r"time=([\d.]+)", res.stdout)
+            if match:
+                return int(float(match.group(1)))
+    except Exception:
+        pass
 
-        proxies = {
-            'http': f'socks5h://127.0.0.1:{port}',
-            'https': f'socks5h://127.0.0.1:{port}'
-        }
-        
-        start_ping = time.time()
+    if port:
         try:
-            r = requests.get("http://cp.cloudflare.com/generate_204", proxies=proxies, timeout=TIMEOUT)
-            if r.status_code == 204:
-                ping_ms = int((time.time() - start_ping) * 1000)
-                proc.kill()
-                return ping_ms
+            start = time.time()
+            with socket.create_connection((ip, int(port)), timeout=TIMEOUT):
+                return int((time.time() - start) * 1000)
         except Exception:
-            pass
+            return None
+    return None
+
+def clean_telegram_tunnel(item):
+    """Убирает маршрутизацию только для ТГ и направляет весь трафик через прокси."""
+    # Ищем тег нашего прокси-аутбаунда
+    proxy_tag = "proxy"
+    for ob in item.get("outbounds", []):
+        if ob.get("protocol") in ["vless", "vmess", "trojan", "shadowsocks", "hysteria", "hysteria2"]:
+            proxy_tag = ob.get("tag", "proxy")
+            break
             
-        proc.kill()
-        return None
-    finally:
-        if os.path.exists(temp_path):
-            os.remove(temp_path)
+    # Если есть блок routing, очищаем его от правил Telegram
+    if "routing" in item and "rules" in item["routing"]:
+        new_rules = []
+        for rule in item["routing"]["rules"]:
+            rule_str = json.dumps(rule).lower()
+            # Пропускаем правила, где есть слово telegram
+            if "telegram" in rule_str:
+                continue
+            new_rules.append(rule)
+        
+        # Добавляем правило, которое пускает ВЕСЬ трафик через прокси
+        new_rules.append({
+            "type": "field",
+            "network": "tcp,udp",
+            "outboundTag": proxy_tag
+        })
+        item["routing"]["rules"] = new_rules
+    else:
+        # Если routing не было, создаем его для полного туннеля
+        item["routing"] = {
+            "domainStrategy": "AsIs",
+            "rules": [{"type": "field", "network": "tcp,udp", "outboundTag": proxy_tag}]
+        }
+    return item
 
 def main():
     print("[1/4] Загрузка подписки...")
@@ -125,7 +152,7 @@ def main():
         print(f"  Ошибка при скачивании: {e}")
         return
 
-    print(f"[2/4] Поиск серверов по названиям стран...")
+    print(f"[2/4] Поиск серверов...")
     matched_items = []
     
     if raw.startswith("[") and raw.endswith("]"):
@@ -133,8 +160,22 @@ def main():
             data = json.loads(raw)
             for item in data:
                 remarks = item.get("remarks", "")
+                
+                # 1. Проверяем на Telegram сервера
+                is_telegram = False
+                for tg_name in TELEGRAM_SERVERS:
+                    if tg_name.lower() in remarks.lower():
+                        item["_is_telegram"] = True
+                        matched_items.append(item)
+                        is_telegram = True
+                        print(f"  [DEBUG] Найден TG сервер: {remarks}")
+                        break
+                
+                if is_telegram:
+                    continue # Если это ТГ сервер, переходим к следующему
+
+                # 2. Проверяем на обычные страны
                 for word in FILTER_WORDS:
-                    # Ищем слово в названии (например, Poland)
                     if word.lower() in remarks.lower():
                         item["_matched_word"] = word
                         matched_items.append(item)
@@ -142,21 +183,22 @@ def main():
         except json.JSONDecodeError as e:
             print(f"  [DEBUG] Ошибка парсинга JSON: {e}")
 
-    print(f"  Найдено по названию: {len(matched_items)}")
+    print(f"  Найдено серверов: {len(matched_items)}")
     if not matched_items:
         with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
             f.write("")
         return
 
-    print(f"[3/4] РЕАЛЬНАЯ проверка через Xray (таймаут {TIMEOUT} сек)...")
+    print(f"[3/4] Проверка пинга (ICMP/TCP)...")
     alive_items = []
     
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
-        future_to_item = {
-            executor.submit(real_ping, item, idx): item 
-            for idx, item in enumerate(matched_items)
-        }
-        
+        future_to_item = {}
+        for idx, item in enumerate(matched_items):
+            host, port = get_host_port(item)
+            future = executor.submit(check_ping, host, port)
+            future_to_item[future] = item
+            
         for future in as_completed(future_to_item):
             item = future_to_item[future]
             remarks = item.get("remarks", "Unknown")
@@ -168,39 +210,48 @@ def main():
             else:
                 print(f"  ❌ НЕ РАБОТАЕТ: {remarks}")
 
-    print(f"[4/4] Определение приоритетов и сохранение...")
+    print(f"[4/4] Сортировка и сохранение...")
     
     processed_items = []
     for ping, item in alive_items:
-        # Берем страну из названия подписки
-        matched_word = item.pop("_matched_word", "poland")
+        is_telegram = item.pop("_is_telegram", False)
         
-        # Получаем код и флаг из нашего словаря
-        code, flag = COUNTRY_MAP.get(matched_word.lower(), ("XX", "🏴‍☠️"))
-        transport = get_protocol_and_transport(item)
-        
-        # === ЛОГИКА ПРИОРИТЕТОВ ===
-        # 4 - Самый низ (Нежелательные страны)
-        # 3 - Обычные протоколы (TCP, gRPC, VMESS и т.д.)
-        # 2 - Hys2 из других стран
-        # 1 - Самый верх (Hys2 из списка TIER1_COUNTRIES)
-        
-        if code in TIER3_COUNTRIES:
-            priority = 4
-        elif transport == "Hys2":
-            if code in TIER1_COUNTRIES:
-                priority = 1
-            else:
-                priority = 2
+        if is_telegram:
+            # Изменяем туннель на полный
+            item = clean_telegram_tunnel(item)
+            
+            code = "EU"
+            flag = "🇪🇺"
+            transport = "Free Server Random"
+            priority = 1 # Высокий приоритет
+            # Формируем красивое имя
+            base_name = f"{flag} {code} {transport}"
+            
         else:
-            priority = 3
+            matched_word = item.pop("_matched_word", "poland")
+            code, flag = COUNTRY_MAP.get(matched_word.lower(), ("XX", "🏴‍☠️"))
+            transport = get_protocol_and_transport(item)
+            
+            # === ЛОГИКА ПРИОРИТЕТОВ ДЛЯ ОБЫЧНЫХ ===
+            if code in TIER3_COUNTRIES:
+                priority = 4
+            elif transport == "Hys2":
+                if code in TIER1_COUNTRIES:
+                    priority = 1
+                else:
+                    priority = 2
+            else:
+                priority = 3
+                
+            base_name = f"{flag} {code} {transport}"
 
         processed_items.append({
             "ping": ping, "item": item, "code": code, 
-            "flag": flag, "transport": transport, "priority": priority
+            "flag": flag, "transport": transport, "priority": priority,
+            "base_name": base_name
         })
 
-    # Сортируем сначала по приоритету (1 -> 2 -> 3 -> 4), затем по пингу
+    # Сортировка: сначала по Приоритету, затем по Пингу
     processed_items.sort(key=lambda x: (x["priority"], x["ping"]))
     
     name_counts = {}
@@ -208,7 +259,7 @@ def main():
 
     print("\n--- ИТОГОВЫЙ СПИСОК В HAPP ---")
     for i, data in enumerate(processed_items):
-        base_name = f"{data['flag']} {data['code']} {data['transport']}"
+        base_name = data["base_name"]
         
         if base_name not in name_counts:
             name_counts[base_name] = 1
@@ -223,7 +274,7 @@ def main():
         data["item"]["remarks"] = new_remarks
         alive_json.append(data["item"])
         
-        print(f"  [{data['priority']}] {i+1}. {new_remarks:<20} | {data['ping']} ms")
+        print(f"  [{data['priority']}] {i+1}. {new_remarks:<25} | {data['ping']} ms")
 
     if alive_json:
         with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
