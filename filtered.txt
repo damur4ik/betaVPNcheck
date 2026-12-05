@@ -53,34 +53,26 @@
     "outbounds": [
       {
         "tag": "🇪🇺 👉 Доступ к Telegram-1",
-        "protocol": "vless",
+        "protocol": "hysteria",
         "settings": {
-          "vnext": [
-            {
-              "address": "5.199.171.198",
-              "port": 443,
-              "users": [
-                {
-                  "id": "bb91dcce-035d-4759-b2d5-bd5bd63a283c",
-                  "encryption": "none",
-                  "flow": "xtls-rprx-vision"
-                }
-              ]
-            }
-          ]
+          "address": "fi-reserv.alderfield.apruxdomain.xyz",
+          "port": 443,
+          "version": 2,
+          "fp": "firefox"
         },
         "streamSettings": {
-          "network": "tcp",
-          "security": "reality",
-          "realitySettings": {
-            "fingerprint": "firefox",
-            "serverName": "lt.glassgrove.cloud",
-            "publicKey": "QPj-ZKNv0duWyAyI8vbBedzxtoansEwxi9SF4XEJWjQ",
-            "shortId": "a1ab5a56bcca15",
-            "spiderX": "/v/7zoz57sty3rne"
+          "network": "hysteria",
+          "security": "tls",
+          "hysteriaSettings": {
+            "auth": "26a4d668-904e-4fe9-874c-66860c593549",
+            "version": 2
           },
-          "tcpSettings": {},
-          "spx": "/v/7zoz57sty3rne"
+          "tlsSettings": {
+            "serverName": "fi-reserv.alderfield.apruxdomain.xyz",
+            "alpn": [
+              "h3"
+            ]
+          }
         }
       },
       {
@@ -159,37 +151,28 @@
     "outbounds": [
       {
         "tag": "🇪🇺 👉 Доступ к Telegram-2",
-        "protocol": "vless",
+        "protocol": "trojan",
         "settings": {
-          "vnext": [
+          "servers": [
             {
-              "address": "193.233.250.187",
-              "port": 2089,
-              "users": [
-                {
-                  "id": "3cc13bc8-add7-451c-bb99-4893734559cd",
-                  "encryption": "none",
-                  "flow": ""
-                }
-              ]
+              "address": "2.26.178.167",
+              "port": 8443,
+              "password": "mUp5fKAYD7yCdK0toNA-Ve3PtH5bg7a2"
             }
           ]
         },
         "streamSettings": {
-          "network": "grpc",
-          "security": "reality",
-          "realitySettings": {
+          "network": "tcp",
+          "security": "tls",
+          "tlsSettings": {
+            "serverName": "node44.overcdn.ru",
             "fingerprint": "firefox",
-            "serverName": "editorial.lindenmark-studio.de",
-            "publicKey": "BN0z-h7lN68dHFVTM9FCiE25tDCwfCwVZhu_AM7AOhY",
-            "shortId": "79e3fbc9",
-            "spiderX": "/v/7zoz57sty3rne"
+            "alpn": [
+              "h2",
+              "http/1.1"
+            ]
           },
-          "grpcSettings": {
-            "serviceName": "cas-fr",
-            "multiMode": true
-          },
-          "spx": "/v/7zoz57sty3rne"
+          "tcpSettings": {}
         }
       },
       {
