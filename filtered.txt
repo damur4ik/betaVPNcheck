@@ -53,28 +53,34 @@
     "outbounds": [
       {
         "tag": "🇪🇺 👉 Доступ к Telegram-1",
-        "protocol": "trojan",
+        "protocol": "vless",
         "settings": {
-          "servers": [
+          "vnext": [
             {
-              "address": "2.26.178.167",
-              "port": 8443,
-              "password": "Ucvfez2usNXtzswFbFKTNwgn00hnxnHz"
+              "address": "5.199.171.198",
+              "port": 443,
+              "users": [
+                {
+                  "id": "bb91dcce-035d-4759-b2d5-bd5bd63a283c",
+                  "encryption": "none",
+                  "flow": "xtls-rprx-vision"
+                }
+              ]
             }
           ]
         },
         "streamSettings": {
           "network": "tcp",
-          "security": "tls",
-          "tlsSettings": {
-            "serverName": "node44.overcdn.ru",
+          "security": "reality",
+          "realitySettings": {
             "fingerprint": "firefox",
-            "alpn": [
-              "h2",
-              "http/1.1"
-            ]
+            "serverName": "lt.glassgrove.cloud",
+            "publicKey": "QPj-ZKNv0duWyAyI8vbBedzxtoansEwxi9SF4XEJWjQ",
+            "shortId": "a1ab5a56bcca15",
+            "spiderX": "/v/7zoz57sty3rne"
           },
-          "tcpSettings": {}
+          "tcpSettings": {},
+          "spx": "/v/7zoz57sty3rne"
         }
       },
       {
@@ -157,28 +163,33 @@
         "settings": {
           "vnext": [
             {
-              "address": "179.254.190.38",
-              "port": 7444,
+              "address": "193.233.250.187",
+              "port": 2089,
               "users": [
                 {
-                  "id": "c2419bb5-85e8-4d7c-b0ae-f9dd2922506b",
+                  "id": "3cc13bc8-add7-451c-bb99-4893734559cd",
                   "encryption": "none",
-                  "flow": "xtls-rprx-vision"
+                  "flow": ""
                 }
               ]
             }
           ]
         },
         "streamSettings": {
-          "network": "tcp",
+          "network": "grpc",
           "security": "reality",
           "realitySettings": {
             "fingerprint": "firefox",
-            "serverName": "ua.overload.ovh",
-            "publicKey": "J5ITJbg5FQFembAfkogKHHQB6DigsFXQxK7xu-QMWUs",
-            "shortId": "a20d3ed244c76426"
+            "serverName": "editorial.lindenmark-studio.de",
+            "publicKey": "BN0z-h7lN68dHFVTM9FCiE25tDCwfCwVZhu_AM7AOhY",
+            "shortId": "79e3fbc9",
+            "spiderX": "/v/7zoz57sty3rne"
           },
-          "tcpSettings": {}
+          "grpcSettings": {
+            "serviceName": "cas-fr",
+            "multiMode": true
+          },
+          "spx": "/v/7zoz57sty3rne"
         }
       },
       {
