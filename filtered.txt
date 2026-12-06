@@ -52,32 +52,33 @@
     ],
     "outbounds": [
       {
-        "tag": "🇪🇺 👉 Доступ к Telegram-2",
+        "tag": "🇪🇺 👉 Доступ к Telegram-1",
         "protocol": "vless",
         "settings": {
           "vnext": [
             {
-              "address": "upload.plumstatic.com",
+              "address": "api.mediasvyaz.cc",
               "port": 443,
               "users": [
                 {
-                  "id": "eae7dbe5-2ccf-46e1-88fd-dc6106c26ecf",
+                  "id": "8b5e4d9d-9abf-4a2b-8fc5-62d4517e6009",
                   "encryption": "none",
-                  "flow": ""
+                  "flow": "xtls-rprx-vision"
                 }
               ]
             }
           ]
         },
         "streamSettings": {
-          "network": "ws",
-          "security": "tls",
-          "tlsSettings": {
-            "serverName": "upload.plumstatic.com"
+          "network": "tcp",
+          "security": "reality",
+          "realitySettings": {
+            "fingerprint": "firefox",
+            "serverName": "api.mediasvyaz.cc",
+            "publicKey": "r5WB5FnSCt4eeBC1FJMfkWHbzsMuabo0Rc6wuAhlZUs",
+            "shortId": "a8"
           },
-          "wsSettings": {
-            "path": "/ws"
-          }
+          "tcpSettings": {}
         }
       },
       {
@@ -97,7 +98,7 @@
         {
           "type": "field",
           "network": "tcp,udp",
-          "outboundTag": "🇪🇺 👉 Доступ к Telegram-2"
+          "outboundTag": "🇪🇺 👉 Доступ к Telegram-1"
         }
       ]
     }
@@ -155,27 +156,33 @@
     ],
     "outbounds": [
       {
-        "tag": "🇪🇺 👉 Доступ к Telegram-1",
-        "protocol": "hysteria",
+        "tag": "🇪🇺 👉 Доступ к Telegram-2",
+        "protocol": "vless",
         "settings": {
-          "address": "pl-reserv.alderfield.apruxdomain.xyz",
-          "port": 443,
-          "version": 2,
-          "fp": "firefox"
+          "vnext": [
+            {
+              "address": "al.cloudload.org",
+              "port": 443,
+              "users": [
+                {
+                  "id": "bb91dcce-035d-4759-b2d5-bd5bd63a283c",
+                  "encryption": "none",
+                  "flow": "xtls-rprx-vision"
+                }
+              ]
+            }
+          ]
         },
         "streamSettings": {
-          "network": "hysteria",
-          "security": "tls",
-          "hysteriaSettings": {
-            "auth": "26a4d668-904e-4fe9-874c-66860c593549",
-            "version": 2
+          "network": "tcp",
+          "security": "reality",
+          "realitySettings": {
+            "fingerprint": "safari",
+            "serverName": "al.cloudload.org",
+            "publicKey": "eGTUZ3Yldc4A80oyCXEM0V5kULFUwM2NNF9QhDP4DSw",
+            "shortId": "a1ab5a56bcca12"
           },
-          "tlsSettings": {
-            "serverName": "pl-reserv.alderfield.apruxdomain.xyz",
-            "alpn": [
-              "h3"
-            ]
-          }
+          "tcpSettings": {}
         }
       },
       {
@@ -195,7 +202,7 @@
         {
           "type": "field",
           "network": "tcp,udp",
-          "outboundTag": "🇪🇺 👉 Доступ к Telegram-1"
+          "outboundTag": "🇪🇺 👉 Доступ к Telegram-2"
         }
       ]
     }
