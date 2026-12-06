@@ -57,11 +57,11 @@
         "settings": {
           "vnext": [
             {
-              "address": "ultrasg3.scalenot.com",
+              "address": "se-sto1.connect.accessboy.com",
               "port": 443,
               "users": [
                 {
-                  "id": "fe77a8e5-93bc-4465-8352-97c5d0631244",
+                  "id": "7b7c49b9-36b0-0011-a014-29ed22407404",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -74,9 +74,128 @@
           "security": "reality",
           "realitySettings": {
             "fingerprint": "firefox",
-            "serverName": "ultrasg3.scalenot.com",
-            "publicKey": "KG_bLNMYG1O7yES8_6mAhZjjv8f5u759ZP86i5hIETo",
-            "shortId": "48900d5e744ad448"
+            "serverName": "se-sto1.connect.accessboy.com",
+            "publicKey": "1TtWNQhTJr_3H7-ypMw4EiLzVxy22AzUtMiE5JmQMl4",
+            "shortId": "1c5869a95671bcb0",
+            "spiderX": "/"
+          },
+          "tcpSettings": {},
+          "finalmask": {
+            "tcp": [
+              {
+                "type": "fragment",
+                "settings": {
+                  "length": "10-20",
+                  "packets": "tlshello"
+                }
+              }
+            ],
+            "udp": null,
+            "quicParams": null
+          },
+          "spx": "/"
+        }
+      },
+      {
+        "tag": "telegram-block",
+        "protocol": "blackhole",
+        "settings": {}
+      },
+      {
+        "tag": "telegram-dns-direct",
+        "protocol": "freedom",
+        "settings": {}
+      }
+    ],
+    "routing": {
+      "domainStrategy": "AsIs",
+      "rules": [
+        {
+          "type": "field",
+          "network": "tcp,udp",
+          "outboundTag": "🇪🇺 👉 Доступ к Telegram-2"
+        }
+      ]
+    }
+  },
+  {
+    "remarks": "🇪🇺 EU Free Server Random #2",
+    "log": {
+      "loglevel": "warning"
+    },
+    "dns": {
+      "servers": [
+        "tcp://9.9.9.12",
+        "tcp://149.112.112.12"
+      ],
+      "queryStrategy": "UseIP"
+    },
+    "inbounds": [
+      {
+        "tag": "socks",
+        "port": 10808,
+        "listen": "127.0.0.1",
+        "protocol": "socks",
+        "settings": {
+          "auth": "noauth",
+          "udp": true
+        },
+        "sniffing": {
+          "enabled": true,
+          "destOverride": [
+            "http",
+            "tls",
+            "quic"
+          ],
+          "routeOnly": true
+        }
+      },
+      {
+        "tag": "http",
+        "port": 10809,
+        "listen": "127.0.0.1",
+        "protocol": "http",
+        "settings": {
+          "allowTransparent": false
+        },
+        "sniffing": {
+          "enabled": true,
+          "destOverride": [
+            "http",
+            "tls",
+            "quic"
+          ],
+          "routeOnly": true
+        }
+      }
+    ],
+    "outbounds": [
+      {
+        "tag": "🇪🇺 👉 Доступ к Telegram-1",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "194.36.37.206",
+              "port": 443,
+              "users": [
+                {
+                  "id": "81e42505-526d-4a4f-863c-89f222a9c5b6",
+                  "encryption": "none",
+                  "flow": "xtls-rprx-vision"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "security": "reality",
+          "realitySettings": {
+            "fingerprint": "firefox",
+            "serverName": "am-ufo.maxleshax.icu",
+            "publicKey": "Phkz6QXNlkLU9k5oHL0iixjHnuLvxERtVdFQmGL13xc",
+            "shortId": "02e2863821229dfc"
           },
           "tcpSettings": {}
         }
@@ -98,7 +217,7 @@
         {
           "type": "field",
           "network": "tcp,udp",
-          "outboundTag": "🇪🇺 👉 Доступ к Telegram-2"
+          "outboundTag": "🇪🇺 👉 Доступ к Telegram-1"
         }
       ]
     }
