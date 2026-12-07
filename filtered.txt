@@ -61,7 +61,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "7b7c49b9-36b0-0011-a014-29ed22407404",
+                  "id": "7b7c49b9-36b0-000e-a014-29ed22407404",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -176,11 +176,11 @@
         "settings": {
           "vnext": [
             {
-              "address": "194.36.37.206",
+              "address": "tr-s2.sys-api-gateway.net",
               "port": 443,
               "users": [
                 {
-                  "id": "81e42505-526d-4a4f-863c-89f222a9c5b6",
+                  "id": "73615ac1-d383-4a53-a362-7de354de74ec",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -193,11 +193,13 @@
           "security": "reality",
           "realitySettings": {
             "fingerprint": "firefox",
-            "serverName": "am-ufo.maxleshax.icu",
-            "publicKey": "Phkz6QXNlkLU9k5oHL0iixjHnuLvxERtVdFQmGL13xc",
-            "shortId": "02e2863821229dfc"
+            "serverName": "tr-s2.sys-api-gateway.net",
+            "publicKey": "qbmlmej113Vp7mXJ4Z1F9iNina6bUvQ9qaj0G0UR73g",
+            "shortId": "1121",
+            "spiderX": "/"
           },
-          "tcpSettings": {}
+          "tcpSettings": {},
+          "spx": "/"
         }
       },
       {
