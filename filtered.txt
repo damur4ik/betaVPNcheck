@@ -52,16 +52,16 @@
     ],
     "outbounds": [
       {
-        "tag": "🇪🇺 👉 Доступ к Telegram-1",
+        "tag": "🇪🇺 👉 Доступ к Telegram-2",
         "protocol": "vless",
         "settings": {
           "vnext": [
             {
-              "address": "ro1.baterium.space",
-              "port": 443,
+              "address": "185.112.59.174",
+              "port": 8454,
               "users": [
                 {
-                  "id": "7d63243c-983e-44db-a1b8-13dc3fd6f7a2",
+                  "id": "db8494dd-389e-4bda-985a-14f79ccabe79",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -74,13 +74,11 @@
           "security": "reality",
           "realitySettings": {
             "fingerprint": "qq",
-            "serverName": "cdnjs.com",
-            "publicKey": "-JkmtskeFbthODWxFT1s7ljl-803v_t_XfLINDZuPgE",
-            "shortId": "",
-            "spiderX": "/"
+            "serverName": "browser.yandex.com",
+            "publicKey": "U_YTB9NDjCJgw3-JCxDh69zVDs0yHwogQ7Fj746NxFw",
+            "shortId": ""
           },
-          "tcpSettings": {},
-          "spx": "/"
+          "tcpSettings": {}
         }
       },
       {
@@ -100,7 +98,7 @@
         {
           "type": "field",
           "network": "tcp,udp",
-          "outboundTag": "🇪🇺 👉 Доступ к Telegram-1"
+          "outboundTag": "🇪🇺 👉 Доступ к Telegram-2"
         }
       ]
     }
@@ -158,16 +156,16 @@
     ],
     "outbounds": [
       {
-        "tag": "🇪🇺 👉 Доступ к Telegram-2",
+        "tag": "🇪🇺 👉 Доступ к Telegram-1",
         "protocol": "vless",
         "settings": {
           "vnext": [
             {
-              "address": "au-v1.sys-api-gateway.net",
+              "address": "80.247.206.204",
               "port": 443,
               "users": [
                 {
-                  "id": "73615ac1-d383-4a53-a362-7de354de74ec",
+                  "id": "64d0faa2-3dde-4a1a-bbf7-524a25a23a4e",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -180,13 +178,11 @@
           "security": "reality",
           "realitySettings": {
             "fingerprint": "firefox",
-            "serverName": "au-v1.sys-api-gateway.net",
-            "publicKey": "bCnQVTdTjp58ydQrzzLArbadPt20guVsguns-GA6jSY",
-            "shortId": "112661",
-            "spiderX": "/"
+            "serverName": "kistina.bunt4rsk1.homes",
+            "publicKey": "AQvd3i3V4g-Im7Oaq4xKGxWszTSXZLgsPPtiIlN_kRk",
+            "shortId": "01a71fb3926ba422"
           },
-          "tcpSettings": {},
-          "spx": "/"
+          "tcpSettings": {}
         }
       },
       {
@@ -206,7 +202,7 @@
         {
           "type": "field",
           "network": "tcp,udp",
-          "outboundTag": "🇪🇺 👉 Доступ к Telegram-2"
+          "outboundTag": "🇪🇺 👉 Доступ к Telegram-1"
         }
       ]
     }
