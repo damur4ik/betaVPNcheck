@@ -57,11 +57,11 @@
         "settings": {
           "vnext": [
             {
-              "address": "185.112.59.174",
-              "port": 8454,
+              "address": "153.52.146.43",
+              "port": 443,
               "users": [
                 {
-                  "id": "db8494dd-389e-4bda-985a-14f79ccabe79",
+                  "id": "5fbaefc2-e5dc-4bb0-a1a9-53f268fb8b76",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -73,10 +73,10 @@
           "network": "tcp",
           "security": "reality",
           "realitySettings": {
-            "fingerprint": "qq",
-            "serverName": "browser.yandex.com",
-            "publicKey": "U_YTB9NDjCJgw3-JCxDh69zVDs0yHwogQ7Fj746NxFw",
-            "shortId": ""
+            "fingerprint": "firefox",
+            "serverName": "mk.global-cdn.org",
+            "publicKey": "BSPkA0yUFBZ7JS7rD69rLaTn_5QSAaPQZtO7HV_et30",
+            "shortId": "b868b87c347a451e"
           },
           "tcpSettings": {}
         }
@@ -161,11 +161,11 @@
         "settings": {
           "vnext": [
             {
-              "address": "80.247.206.204",
+              "address": "ezhevika.mycapibara.ru",
               "port": 443,
               "users": [
                 {
-                  "id": "64d0faa2-3dde-4a1a-bbf7-524a25a23a4e",
+                  "id": "cced1865-9945-4c22-ac28-29a5ffb32e87",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -178,9 +178,9 @@
           "security": "reality",
           "realitySettings": {
             "fingerprint": "firefox",
-            "serverName": "kistina.bunt4rsk1.homes",
-            "publicKey": "AQvd3i3V4g-Im7Oaq4xKGxWszTSXZLgsPPtiIlN_kRk",
-            "shortId": "01a71fb3926ba422"
+            "serverName": "vishnya.mycapibara.ru",
+            "publicKey": "SRCGMAj0TWGUTmlflfrwZtcOfMCATZhUn4SrC6REoEM",
+            "shortId": "978223ed14296435"
           },
           "tcpSettings": {}
         }
