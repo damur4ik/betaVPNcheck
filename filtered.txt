@@ -57,28 +57,31 @@
         "settings": {
           "vnext": [
             {
-              "address": "153.52.146.43",
+              "address": "185.178.208.140",
               "port": 443,
               "users": [
                 {
-                  "id": "5fbaefc2-e5dc-4bb0-a1a9-53f268fb8b76",
+                  "id": "90dff88b-715c-46e9-b3e1-3752582a4163",
                   "encryption": "none",
-                  "flow": "xtls-rprx-vision"
+                  "flow": ""
                 }
               ]
             }
           ]
         },
         "streamSettings": {
-          "network": "tcp",
-          "security": "reality",
-          "realitySettings": {
+          "network": "ws",
+          "security": "tls",
+          "tlsSettings": {
+            "serverName": "cubeland.top",
             "fingerprint": "firefox",
-            "serverName": "mk.global-cdn.org",
-            "publicKey": "BSPkA0yUFBZ7JS7rD69rLaTn_5QSAaPQZtO7HV_et30",
-            "shortId": "b868b87c347a451e"
+            "alpn": [
+              "http/1.1"
+            ]
           },
-          "tcpSettings": {}
+          "wsSettings": {
+            "path": "/api/v2/client/session/connect"
+          }
         }
       },
       {
@@ -161,13 +164,13 @@
         "settings": {
           "vnext": [
             {
-              "address": "ezhevika.mycapibara.ru",
+              "address": "81.177.219.15",
               "port": 443,
               "users": [
                 {
-                  "id": "cced1865-9945-4c22-ac28-29a5ffb32e87",
+                  "id": "04fb6328-d78b-0001-835d-b8513883239f",
                   "encryption": "none",
-                  "flow": "xtls-rprx-vision"
+                  "flow": ""
                 }
               ]
             }
@@ -175,12 +178,15 @@
         },
         "streamSettings": {
           "network": "tcp",
-          "security": "reality",
-          "realitySettings": {
-            "fingerprint": "firefox",
-            "serverName": "vishnya.mycapibara.ru",
-            "publicKey": "SRCGMAj0TWGUTmlflfrwZtcOfMCATZhUn4SrC6REoEM",
-            "shortId": "978223ed14296435"
+          "security": "tls",
+          "tlsSettings": {
+            "serverName": "nrevoozbupcondsrbc.fcloudservices.site",
+            "fingerprint": "chrome",
+            "pinnedPeerCertSha256": "ca101010ed92e3ac232829a78aa9365ca5b60aff7ecbd0d4caf0cfcfc86dc0cb",
+            "alpn": [
+              "h2",
+              "http/1.1"
+            ]
           },
           "tcpSettings": {}
         }
