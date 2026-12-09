@@ -57,11 +57,11 @@
         "settings": {
           "vnext": [
             {
-              "address": "176.109.108.223",
-              "port": 443,
+              "address": "87.251.19.160",
+              "port": 2053,
               "users": [
                 {
-                  "id": "ba2e5ecb-4894-4db3-8125-9056d1eac4d5",
+                  "id": "d15522ca-4673-47a8-8b05-fdbb00cc2ab1",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -74,13 +74,11 @@
           "security": "reality",
           "realitySettings": {
             "fingerprint": "firefox",
-            "serverName": "no1.nfnpx.online",
-            "publicKey": "0umbNTMuKSeaTCDhINV7qSjDVagQtDcXMt1wXoz9TzQ",
-            "shortId": "80658c8c412c90a1",
-            "spiderX": "/"
+            "serverName": "ee-nts.meltun.org",
+            "publicKey": "nLt7RwTvG21aZ04YygKD1cmE-wRTmS30EtDLmmqYvQk",
+            "shortId": ""
           },
-          "tcpSettings": {},
-          "spx": "/"
+          "tcpSettings": {}
         }
       },
       {
@@ -159,27 +157,32 @@
     "outbounds": [
       {
         "tag": "🇪🇺 👉 Доступ к Telegram-1",
-        "protocol": "hysteria",
+        "protocol": "vless",
         "settings": {
-          "address": "81.177.219.14",
-          "port": 443,
-          "version": 2,
-          "fp": "chrome"
+          "vnext": [
+            {
+              "address": "31.58.137.246",
+              "port": 62594,
+              "users": [
+                {
+                  "id": "d9328121-9f80-4a6f-85fb-e2e3294d80c6",
+                  "encryption": "none",
+                  "flow": "xtls-rprx-vision"
+                }
+              ]
+            }
+          ]
         },
         "streamSettings": {
-          "network": "hysteria",
-          "security": "tls",
-          "hysteriaSettings": {
-            "auth": "765060e2-872d-0001-a8a8-122d84d063bb",
-            "version": 2
+          "network": "tcp",
+          "security": "reality",
+          "realitySettings": {
+            "fingerprint": "firefox",
+            "serverName": "www.avito.ru",
+            "publicKey": "wGpLA78s-aRY2Iqa6s8T5DkXHL68XDJxgEJbCkVCoGo",
+            "shortId": "bfb93c11"
           },
-          "tlsSettings": {
-            "serverName": "ziqfujobdofalpuswe.fcloudservices.site",
-            "alpn": [
-              "h3"
-            ],
-            "pinnedPeerCertSha256": "620f1bd47691f3db5bd97d2fdd35a7e50d3f57fa214558ecb4d4de52a901e2f6"
-          }
+          "tcpSettings": {}
         }
       },
       {
