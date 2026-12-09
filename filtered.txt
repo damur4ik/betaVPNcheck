@@ -57,31 +57,30 @@
         "settings": {
           "vnext": [
             {
-              "address": "185.178.208.140",
+              "address": "176.109.108.223",
               "port": 443,
               "users": [
                 {
-                  "id": "90dff88b-715c-46e9-b3e1-3752582a4163",
+                  "id": "ba2e5ecb-4894-4db3-8125-9056d1eac4d5",
                   "encryption": "none",
-                  "flow": ""
+                  "flow": "xtls-rprx-vision"
                 }
               ]
             }
           ]
         },
         "streamSettings": {
-          "network": "ws",
-          "security": "tls",
-          "tlsSettings": {
-            "serverName": "cubeland.top",
+          "network": "tcp",
+          "security": "reality",
+          "realitySettings": {
             "fingerprint": "firefox",
-            "alpn": [
-              "http/1.1"
-            ]
+            "serverName": "no1.nfnpx.online",
+            "publicKey": "0umbNTMuKSeaTCDhINV7qSjDVagQtDcXMt1wXoz9TzQ",
+            "shortId": "80658c8c412c90a1",
+            "spiderX": "/"
           },
-          "wsSettings": {
-            "path": "/api/v2/client/session/connect"
-          }
+          "tcpSettings": {},
+          "spx": "/"
         }
       },
       {
@@ -160,35 +159,27 @@
     "outbounds": [
       {
         "tag": "🇪🇺 👉 Доступ к Telegram-1",
-        "protocol": "vless",
+        "protocol": "hysteria",
         "settings": {
-          "vnext": [
-            {
-              "address": "81.177.219.15",
-              "port": 443,
-              "users": [
-                {
-                  "id": "04fb6328-d78b-0001-835d-b8513883239f",
-                  "encryption": "none",
-                  "flow": ""
-                }
-              ]
-            }
-          ]
+          "address": "81.177.219.14",
+          "port": 443,
+          "version": 2,
+          "fp": "chrome"
         },
         "streamSettings": {
-          "network": "tcp",
+          "network": "hysteria",
           "security": "tls",
-          "tlsSettings": {
-            "serverName": "nrevoozbupcondsrbc.fcloudservices.site",
-            "fingerprint": "chrome",
-            "pinnedPeerCertSha256": "ca101010ed92e3ac232829a78aa9365ca5b60aff7ecbd0d4caf0cfcfc86dc0cb",
-            "alpn": [
-              "h2",
-              "http/1.1"
-            ]
+          "hysteriaSettings": {
+            "auth": "765060e2-872d-0001-a8a8-122d84d063bb",
+            "version": 2
           },
-          "tcpSettings": {}
+          "tlsSettings": {
+            "serverName": "ziqfujobdofalpuswe.fcloudservices.site",
+            "alpn": [
+              "h3"
+            ],
+            "pinnedPeerCertSha256": "620f1bd47691f3db5bd97d2fdd35a7e50d3f57fa214558ecb4d4de52a901e2f6"
+          }
         }
       },
       {
