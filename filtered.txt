@@ -57,28 +57,47 @@
         "settings": {
           "vnext": [
             {
-              "address": "87.251.19.160",
-              "port": 2053,
+              "address": "nl.olympicvpn.online",
+              "port": 8444,
               "users": [
                 {
-                  "id": "d15522ca-4673-47a8-8b05-fdbb00cc2ab1",
+                  "id": "8bbd1025-182e-4aa5-a745-6b8911ed4394",
                   "encryption": "none",
-                  "flow": "xtls-rprx-vision"
+                  "flow": ""
                 }
               ]
             }
           ]
         },
         "streamSettings": {
-          "network": "tcp",
+          "network": "xhttp",
           "security": "reality",
           "realitySettings": {
-            "fingerprint": "firefox",
-            "serverName": "ee-nts.meltun.org",
-            "publicKey": "nLt7RwTvG21aZ04YygKD1cmE-wRTmS30EtDLmmqYvQk",
-            "shortId": ""
+            "fingerprint": "qq",
+            "serverName": "nl.olympicvpn.online",
+            "publicKey": "CbxlLYUkWJaCDVLdt4m3JnAxdT2FBB_H6KsYBt9dFFU",
+            "shortId": "daccd5e0a5043f3e"
           },
-          "tcpSettings": {}
+          "xhttpSettings": {
+            "path": "/xhttp",
+            "host": "",
+            "mode": "auto"
+          },
+          "finalmask": {
+            "tcp": [
+              {
+                "type": "fragment",
+                "settings": {
+                  "length": "10-20",
+                  "packets": "tlshello",
+                  "interval": "10-20",
+                  "delay": "10-20"
+                }
+              }
+            ],
+            "udp": null,
+            "quicParams": null
+          }
         }
       },
       {
@@ -161,28 +180,32 @@
         "settings": {
           "vnext": [
             {
-              "address": "31.58.137.246",
-              "port": 62594,
+              "address": "d065dex.nl6.hopnode.icu",
+              "port": 443,
               "users": [
                 {
-                  "id": "d9328121-9f80-4a6f-85fb-e2e3294d80c6",
+                  "id": "ed32022f-37da-4e8c-9d91-9df26fd36843",
                   "encryption": "none",
-                  "flow": "xtls-rprx-vision"
+                  "flow": ""
                 }
               ]
             }
           ]
         },
         "streamSettings": {
-          "network": "tcp",
+          "network": "xhttp",
           "security": "reality",
           "realitySettings": {
             "fingerprint": "firefox",
-            "serverName": "www.avito.ru",
-            "publicKey": "wGpLA78s-aRY2Iqa6s8T5DkXHL68XDJxgEJbCkVCoGo",
-            "shortId": "bfb93c11"
+            "serverName": "d065dex.nl6.hopnode.icu",
+            "publicKey": "aNLyZk3Mo7N8ZHxtLO88lRXHbXhWED5m6lwXfaADjTI",
+            "shortId": "1212565c5f957998"
           },
-          "tcpSettings": {}
+          "xhttpSettings": {
+            "path": "/172d2659ead8",
+            "host": "",
+            "mode": "auto"
+          }
         }
       },
       {
