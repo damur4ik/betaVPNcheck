@@ -52,52 +52,33 @@
     ],
     "outbounds": [
       {
-        "tag": "🇪🇺 👉 Доступ к Telegram-2",
+        "tag": "🇪🇺 👉 Доступ к Telegram-1",
         "protocol": "vless",
         "settings": {
           "vnext": [
             {
-              "address": "nl.olympicvpn.online",
-              "port": 8444,
+              "address": "189.74.106.123",
+              "port": 443,
               "users": [
                 {
-                  "id": "8bbd1025-182e-4aa5-a745-6b8911ed4394",
+                  "id": "4b689f54-8737-40f7-b0b2-f983770e0203",
                   "encryption": "none",
-                  "flow": ""
+                  "flow": "xtls-rprx-vision"
                 }
               ]
             }
           ]
         },
         "streamSettings": {
-          "network": "xhttp",
+          "network": "tcp",
           "security": "reality",
           "realitySettings": {
-            "fingerprint": "qq",
-            "serverName": "nl.olympicvpn.online",
-            "publicKey": "CbxlLYUkWJaCDVLdt4m3JnAxdT2FBB_H6KsYBt9dFFU",
-            "shortId": "daccd5e0a5043f3e"
+            "fingerprint": "safari",
+            "serverName": "api.lindenfluss.top",
+            "publicKey": "r5WB5FnSCt4eeBC1FJMfkWHbzsMuabo0Rc6wuAhlZUs",
+            "shortId": "a8"
           },
-          "xhttpSettings": {
-            "path": "/xhttp",
-            "host": "",
-            "mode": "auto"
-          },
-          "finalmask": {
-            "tcp": [
-              {
-                "type": "fragment",
-                "settings": {
-                  "length": "10-20",
-                  "packets": "tlshello",
-                  "interval": "10-20",
-                  "delay": "10-20"
-                }
-              }
-            ],
-            "udp": null,
-            "quicParams": null
-          }
+          "tcpSettings": {}
         }
       },
       {
@@ -117,7 +98,7 @@
         {
           "type": "field",
           "network": "tcp,udp",
-          "outboundTag": "🇪🇺 👉 Доступ к Telegram-2"
+          "outboundTag": "🇪🇺 👉 Доступ к Telegram-1"
         }
       ]
     }
@@ -175,37 +156,35 @@
     ],
     "outbounds": [
       {
-        "tag": "🇪🇺 👉 Доступ к Telegram-1",
+        "tag": "🇪🇺 👉 Доступ к Telegram-2",
         "protocol": "vless",
         "settings": {
           "vnext": [
             {
-              "address": "d065dex.nl6.hopnode.icu",
+              "address": "170.168.5.136",
               "port": 443,
               "users": [
                 {
-                  "id": "ed32022f-37da-4e8c-9d91-9df26fd36843",
+                  "id": "60343188-66d1-4007-b846-3c7c2597c97d",
                   "encryption": "none",
-                  "flow": ""
+                  "flow": "xtls-rprx-vision"
                 }
               ]
             }
           ]
         },
         "streamSettings": {
-          "network": "xhttp",
+          "network": "tcp",
           "security": "reality",
           "realitySettings": {
             "fingerprint": "firefox",
-            "serverName": "d065dex.nl6.hopnode.icu",
-            "publicKey": "aNLyZk3Mo7N8ZHxtLO88lRXHbXhWED5m6lwXfaADjTI",
-            "shortId": "1212565c5f957998"
+            "serverName": "edge-0cf004.cdn-edge-cache.art",
+            "publicKey": "iEIUvfQSP4eHihDkzb-qAQ-9zGaIINRJDvgwOrt6bkQ",
+            "shortId": "4c12aa04e8842266",
+            "spiderX": "/"
           },
-          "xhttpSettings": {
-            "path": "/172d2659ead8",
-            "host": "",
-            "mode": "auto"
-          }
+          "tcpSettings": {},
+          "spx": "/"
         }
       },
       {
@@ -225,7 +204,7 @@
         {
           "type": "field",
           "network": "tcp,udp",
-          "outboundTag": "🇪🇺 👉 Доступ к Telegram-1"
+          "outboundTag": "🇪🇺 👉 Доступ к Telegram-2"
         }
       ]
     }
